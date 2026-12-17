@@ -1,23 +1,6 @@
 'use strict';
 
-const { builtinModules } = require('module');
-
-const { jsPlugin, localJsPlugin } = require('./utils');
-
-const nodeBuiltinModules = builtinModules.join('|');
-const ourOwnModules = ['@cloud', '@snack-ui'].join('|');
-
-const importSortGroups = [
-  [`^\\u0000@?\\w`],
-  [`^\\u0000(${ourOwnModules})`],
-  ['^\\u0000#\\w'],
-  ['^\\u0000\\.'],
-  [`^(${nodeBuiltinModules})`],
-  [`^@?\\w`],
-  [`^(${ourOwnModules})`],
-  ['^#\\w'],
-  ['^\\.'],
-];
+const { localJsPlugin } = require('./utils');
 
 const eslintRecommendedRules = {
   'constructor-super': 'error',
@@ -238,8 +221,6 @@ const customRules = {
   'typescript/consistent-type-definitions': ['warn', 'type'],
   'no-unused-vars': ['error', { destructuredArrayIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' }],
 
-  'simple-import-sort/imports': ['warn', { groups: importSortGroups }],
-
   'vitest/consistent-test-it': 'error',
   'vitest/prefer-equality-matcher': 'error',
 };
@@ -279,10 +260,7 @@ function playwrightTestsOxlintOverride(files) {
 
 const baseOxlintConfig = {
   plugins: ['eslint', 'typescript', 'react', 'jsx-a11y', 'vitest'],
-  jsPlugins: [
-    jsPlugin('simple-import-sort', 'eslint-plugin-simple-import-sort'),
-    localJsPlugin('import-js', 'plugins/import-js/index.js'),
-  ],
+  jsPlugins: [localJsPlugin('import-js', 'plugins/import-js/index.js')],
   categories: { correctness: 'off' },
   env: { builtin: true, es2020: true, browser: true, node: true, vitest: true },
   rules,
@@ -329,4 +307,4 @@ const baseOxlintConfig = {
   ],
 };
 
-module.exports = { baseOxlintConfig, importSortGroups, configFiles, playwrightTestsOxlintOverride };
+module.exports = { baseOxlintConfig, configFiles, playwrightTestsOxlintOverride };
