@@ -2,10 +2,6 @@
 
 const path = require('path');
 
-function jsPlugin(name, request) {
-  return { name, specifier: require.resolve(request) };
-}
-
 function localJsPlugin(name, relativePath) {
   return { name, specifier: path.join(__dirname, '..', relativePath) };
 }
@@ -62,4 +58,4 @@ function mergeOxlintConfigs(...configs) {
   }, {});
 }
 
-module.exports = { jsPlugin, localJsPlugin, mergeOxlintConfigs };
+module.exports = { localJsPlugin, mergeOxlintConfigs };

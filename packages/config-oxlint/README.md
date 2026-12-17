@@ -107,17 +107,13 @@ module.exports = require('@cloud-ru/ft-all-linters-pack').defaultLintStagedConfi
 
 ## Что внутри
 
-Пресеты собраны по фактическому конфигу ESLint (`eslint --print-config`): нативные правила Oxlint плюс JS-плагины, которые пакет подключает сам:
-
-| JS-плагин | Зачем |
-|---|---|
-| `import-js` (`src/plugins/import-js`) | `no-dynamic-require` вместо правила eslint-plugin-import |
-| `eslint-plugin-simple-import-sort` | порядок импортов (группы как в ESLint) |
+Пресеты используют нативные правила Oxlint и локальный JS-плагин `import-js` для проверки `no-dynamic-require`.
 
 ## Компромиссы относительно ESLint
 
 | Что | Как сейчас |
 |---|---|
+| Порядок импортов | Группировку и сортировку выполняет Oxfmt с конфигом `@cloud-ru/ft-config-oxfmt`. Для исправления запустите `oxfmt --write .`. |
 | `@typescript-eslint/no-deprecated` (type-aware) | не перенесли. Нужен oxlint `tsgolint`, добавим после перехода на TS7 |
 | `prettier/prettier`, `no-only-tests/no-only-tests` | не переносятся: форматирование — oxfmt/Prettier, `.only` ловит `vitest/no-focused-tests` |
 | Нативный плагин `import` не включён | Как только он включён, Oxlint строит полный граф модулей, и прогон замедляется в разы даже без единого правила `import/*`. Замены: `import/no-default-export` → `no-restricted-exports` (те же проверки), `import/no-dynamic-require` → `import-js/no-dynamic-require`. `import/default` проверяет TypeScript (TS1192). Не перенесены `import/no-named-as-default(-member)` (warnings) и `import/export` (дубли экспортов ловит `tsc`) |
