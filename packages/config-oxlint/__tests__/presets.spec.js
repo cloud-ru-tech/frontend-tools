@@ -31,6 +31,11 @@ const rulesOf = config => [
 describe.each(Object.entries(PRESETS))('%s preset', (_, config) => {
   const jsPluginNames = config.jsPlugins.map(plugin => plugin.name);
 
+  it('leaves import sorting to Oxfmt', () => {
+    expect(rulesOf(config)).not.toContain('sort-imports');
+    expect(jsPluginNames).toEqual(['import-js']);
+  });
+
   it('loads every JS plugin from an existing absolute path', () => {
     for (const { specifier } of config.jsPlugins) {
       expect(path.isAbsolute(specifier)).toBe(true);

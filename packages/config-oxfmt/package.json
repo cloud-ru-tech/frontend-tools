@@ -16,7 +16,7 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
-    "oxfmt": "0.71.0"
+    "oxfmt": "0.83.0"
   },
   "types": "./dist/esm/index.d.ts",
   "exports": {

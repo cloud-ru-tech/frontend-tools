@@ -4,6 +4,7 @@ const oxfmtEslintConfig = [
   {
     rules: {
       'prettier/prettier': 'off',
+      'simple-import-sort/imports': 'off',
     },
   },
   {
