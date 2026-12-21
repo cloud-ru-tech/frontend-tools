@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.3.1 (2026-12-21)
+
+### Only dependencies have been changed
+* [@cloud-ru/ft-config-oxfmt@1.2.0](/blob/packages/config-oxfmt/CHANGELOG.md)
+
+
+
+
+
 # 1.3.0 (2026-11-06)
 
 

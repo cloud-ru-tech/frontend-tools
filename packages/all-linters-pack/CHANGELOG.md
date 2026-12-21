@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.2.3 (2026-12-21)
+
+### Only dependencies have been changed
+* [@cloud-ru/ft-config-lint-staged@1.3.1](/blob/packages/config-lint-staged/CHANGELOG.md)
+* [@cloud-ru/ft-config-oxfmt@1.2.0](/blob/packages/config-oxfmt/CHANGELOG.md)
+* [@cloud-ru/ft-config-oxlint@1.2.0](/blob/packages/config-oxlint/CHANGELOG.md)
+* [@cloud-ru/eslint-config@3.4.0](/blob/packages/eslint-config/CHANGELOG.md)
+
+
+
+
+
 ## 1.2.2 (2026-11-25)
 
 ### Only dependencies have been changed
